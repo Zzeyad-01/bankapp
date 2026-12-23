@@ -1,10 +1,20 @@
+import AlertesBancaires from './components/AlertesBancaires';
+import {
+  clientFictif,
+  comptesInitiaux,
+  transactionsInitiales,
+} from './data/bankData';
+import './styles/alertes-transactions.css';
 
-
-import './App.css';
-import Dashboard from './pages/Dashboard';
-
-function App() {
-  return <Dashboard />;
+export default function App() {
+  return (
+    <AlertesBancaires
+      client={clientFictif}
+      estConnecte={true}
+      chargement={false}
+      comptes={comptesInitiaux}
+      transactions={transactionsInitiales}
+    />
+    <Dashboard />;
+  );
 }
-
-export default App;
