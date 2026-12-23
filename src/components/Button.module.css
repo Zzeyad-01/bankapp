@@ -1,0 +1,6 @@
+.btn { padding: 10px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
+.btn:hover { opacity: .9; }
+.btn:focus { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.primary { background: #0284c7; color: #fff; }
+.danger { background: #dc2626; color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
