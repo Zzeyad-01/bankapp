@@ -15,5 +15,6 @@ export default function App() {
       comptes={comptesInitiaux}
       transactions={transactionsInitiales}
     />
+    <Dashboard />;
   );
 }
