@@ -1,6 +1,12 @@
 
 import { useState } from 'react';
-import { transactionsInitiales } from '../data/bankData';
+import { operationsInitiales } from '../data/bankData';
+
+const transactionsInitiales = operationsInitiales.map((operation) => ({
+  ...operation,
+  type: operation.montant >= 0 ? 'Crédit' : 'Débit',
+  statut: operation.statut || 'Validée',
+}));
 
 export default function TransactionsPage() {
   const [transactions, setTransactions] = useState(transactionsInitiales);
