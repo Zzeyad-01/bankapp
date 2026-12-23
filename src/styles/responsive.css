@@ -1,0 +1,8 @@
+.layout { display: flex; flex-direction: column; min-height: 100vh; }
+.sidebar { width: 100%; background: #0f172a; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.contenu { flex: 1; padding: 16px; }
+.kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+.comptes-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.table-wrapper { overflow-x: auto; }
+@media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .comptes-grid { grid-template-columns: repeat(2, 1fr); } .contenu { padding: 24px; } }
+@media (min-width: 1024px) { .layout { flex-direction: row; } .sidebar { width: 220px; min-height: 100vh; } .kpi-grid { grid-template-columns: repeat(3, 1fr); } .comptes-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
