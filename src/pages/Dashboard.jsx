@@ -1,85 +1,64 @@
-
-import {
-  clientFictif,
-  comptesInitiaux,
-  transactionsInitiales
-} from '../data/bankData';
-
+import { Link } from 'react-router-dom';
+import AlertesBancaires from '../components/AlertesBancaires';
+import ChargementComptes from '../components/ChargementComptes';
+import SoldeInteractif from '../components/SoldeInteractif';
+import { useBankAuth } from '../context/BankAuthContext';
+import { operationsInitiales } from '../data/bankData';
+import { useBankAccounts } from '../hooks/useBankAccounts';
 import '../styles/dashboard.css';
+import '../styles/alertes-transactions.css';
 
-function Dashboard() {
-  const soldeTotal = comptesInitiaux.reduce(
-    (total, compte) => total + compte.solde,
-    0
-  );
+export default function Dashboard() {
+  const { user } = useBankAuth();
+  const { comptes, totalSolde } = useBankAccounts();
 
-  const depenses = transactionsInitiales
+  const transactions = operationsInitiales.map((operation) => ({
+    ...operation,
+    type: operation.montant >= 0 ? 'Crédit' : 'Débit',
+    statut: operation.statut || 'Validée',
+  }));
+
+  const depenses = transactions
     .filter((tx) => tx.montant < 0)
     .reduce((total, tx) => total + Math.abs(tx.montant), 0);
 
   return (
-    <div className="layout">
-      <aside className="sidebar">
-        <h2>BankApp</h2>
-        <p className="client-name">{clientFictif.nom}</p>
+    <div>
+      <header className="dashboard-header">
+        <h1>Tableau de bord</h1>
+        <p>Bienvenue{user ? `, ${user.nom}` : ''}</p>
+      </header>
 
-        <nav className="sidebar-menu">
-          <a href="#dashboard">Dashboard</a>
-          <a href="#comptes">Mes comptes</a>
-          <a href="#transactions">Transactions</a>
-          <a href="#profil">Mon profil</a>
-        </nav>
-      </aside>
+      <section className="kpi-grid">
+        <div className="kpi-card">
+          <h3>Solde total</h3>
+          <p>{totalSolde.toLocaleString('fr-MA')} DH</p>
+        </div>
+        <div className="kpi-card">
+          <h3>Nombre de comptes</h3>
+          <p>{comptes.length}</p>
+        </div>
+        <div className="kpi-card">
+          <h3>Dépenses</h3>
+          <p>{depenses.toLocaleString('fr-MA')} DH</p>
+        </div>
+      </section>
 
-      <main className="contenu" id="dashboard">
-        <header className="dashboard-header">
-          <div>
-            <h1>Tableau de bord</h1>
-            <p>Bienvenue, {clientFictif.nom}</p>
-          </div>
-        </header>
+      <section className="page-card">
+        <SoldeInteractif solde={totalSolde} />
+        <ChargementComptes />
+        <p>
+          <Link to="/comptes">Voir mes comptes →</Link>
+        </p>
+      </section>
 
-        <section className="kpi-grid">
-          <div className="kpi-card">
-            <h3>Solde total</h3>
-            <p>{soldeTotal.toLocaleString('fr-FR')} DH</p>
-          </div>
-
-          <div className="kpi-card">
-            <h3>Nombre de comptes</h3>
-            <p>{comptesInitiaux.length}</p>
-          </div>
-
-          <div className="kpi-card">
-            <h3>Dépenses</h3>
-            <p>{depenses.toLocaleString('fr-FR')} DH</p>
-          </div>
-        </section>
-
-        <section className="transactions-section" id="transactions">
-          <h2>Dernières transactions</h2>
-
-          {transactionsInitiales.map((tx) => (
-            <div className="tx-row" key={tx.id}>
-              <div>
-                <strong>{tx.libelle}</strong>
-                <small>{tx.date}</small>
-              </div>
-
-              <div className="tx-info">
-                <strong className={tx.montant >= 0 ? 'credit' : 'debit'}>
-                  {tx.montant > 0 ? '+' : ''}
-                  {tx.montant.toLocaleString('fr-FR')} DH
-                </strong>
-                <span>{tx.statut}</span>
-              </div>
-            </div>
-          ))}
-        </section>
-      </main>
+      <AlertesBancaires
+        client={user}
+        estConnecte={Boolean(user)}
+        chargement={false}
+        comptes={comptes}
+        transactions={transactions}
+      />
     </div>
   );
 }
-
-export default Dashboard;
-
