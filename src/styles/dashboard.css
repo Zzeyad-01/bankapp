@@ -1,0 +1,136 @@
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #0f172a;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar h2 {
+  color: #38bdf8;
+}
+
+.client-name {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-menu a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+  background-color: #334155;
+}
+
+.contenu {
+  flex: 1;
+  padding: 24px;
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.kpi-card h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.kpi-card p {
+  font-size: 24px;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.transactions-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.transactions-section h2 {
+  margin-bottom: 16px;
+}
+
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tx-row:last-child {
+  border-bottom: none;
+}
+
+.tx-row small {
+  display: block;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.tx-info {
+  text-align: right;
+}
+
+.tx-info span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.credit {
+  color: #15803d;
+}
+
+.debit {
+  color: #dc2626;
+}

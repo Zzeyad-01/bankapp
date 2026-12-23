@@ -1,0 +1,202 @@
+.dashboard-bancaire {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+  font-family: Arial, sans-serif;
+  color: #0f172a;
+}
+
+.dashboard-bancaire h2 {
+  margin-top: 0;
+  color: #075985;
+}
+
+.dashboard-bancaire h3 {
+  margin: 28px 0 14px;
+}
+
+.message-info,
+.message-alerte {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.message-info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.message-alerte {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.liste-comptes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.compte-card {
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.compte-card small {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+}
+
+.compte-solde-zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-wait {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-err {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-virement,
+.form-virement button {
+  margin-top: 24px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #f97316);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-virement:hover,
+.form-virement button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+}
+
+.form-virement {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 18px;
+  background: #f0f9ff;
+  border-radius: 14px;
+}
+
+.form-virement label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.form-virement input {
+  padding: 11px 12px;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.form-virement button {
+  margin-top: 4px;
+  justify-self: start;
+}
+
+.liste-transactions {
+  display: grid;
+  gap: 12px;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid #94a3b8;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tx-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+
+.tx-credit {
+  border-left-color: #16a34a;
+}
+
+.tx-debit {
+  border-left-color: #dc2626;
+}
+
+.tx-date,
+.tx-type {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+}
+
+.tx-montant-zone {
+  text-align: right;
+}
+
+.tx-montant-zone .badge {
+  margin-top: 7px;
+}
+
+.montant-credit {
+  color: #166534;
+}
+
+.montant-debit {
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .dashboard-bancaire {
+    margin: 12px;
+    padding: 18px;
+  }
+
+  .tx-row {
+    align-items: flex-start;
+  }
+}
